@@ -1,0 +1,33 @@
+{
+  "name": "project-qbusty",
+  "version": "1.0.0",
+  "description": "Army of Mineflayer crystal PvP bots for 6b6t: guard an area, restock at home, VolytraFly travel, whitelist commands",
+  "main": "src/panel.js",
+  "scripts": {
+    "start": "node src/panel.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-registry": "^1.10.0",
+    "socks": "^2.8.11",
+    "vec3": "^0.1.10"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": "src/panel.js",
+  "pkg": {
+    "targets": [
+      "node22-win-x64"
+    ],
+    "outputPath": "dist",
+    "assets": [
+      "node_modules/minecraft-data/minecraft-data/data/**/*.json"
+    ],
+    "scripts": [
+      "src/*.js",
+      "src/modules/*.js"
+    ]
+  }
+}

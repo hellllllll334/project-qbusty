@@ -1,0 +1,44 @@
+name: Build Project Qbusty exe
+on:
+  push:
+    paths: ['pvp-army/**', '.github/workflows/pvp_army.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build exe
+        working-directory: pvp-army
+        run: |
+          npm install --omit=dev
+          if ($LASTEXITCODE) { exit 1 }
+          npx --yes @yao-pkg/pkg . --output dist/Project-Qbusty.exe --compress GZip
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Check the exe starts
+        working-directory: pvp-army
+        run: dist\Project-Qbusty.exe --selftest
+      - name: Package
+        working-directory: pvp-army
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force pack | Out-Null
+          Copy-Item dist/Project-Qbusty.exe pack/
+          Copy-Item README.md pack/
+          Compress-Archive -Path pack/* -DestinationPath Project-Qbusty-exe.zip -Force
+      - uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: project-qbusty
+          name: Project Qbusty (exe)
+          prerelease: true
+          files: pvp-army/Project-Qbusty-exe.zip

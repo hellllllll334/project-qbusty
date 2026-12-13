@@ -1,0 +1,64 @@
+{
+  "name": "project-qbusty",
+  "productName": "Project Qbusty",
+  "version": "1.0.0",
+  "description": "Crystal PvP bot army for 6b6t",
+  "author": "tesco_334",
+  "main": "main.js",
+  "dependencies": {
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-registry": "^1.10.0",
+    "vec3": "^0.1.10",
+    "socks": "^2.8.11"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.tesco334.projectqbusty",
+    "productName": "Project Qbusty",
+    "copyright": "tesco_334",
+    "asar": false,
+    "files": [
+      "main.js",
+      "src/**/*",
+      "build/icon.*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "executableName": "Project Qbusty"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Project Qbusty",
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Project-Qbusty-Setup.exe"
+    },
+    "linux": {
+      "target": "dir",
+      "icon": "build/icon.png"
+    }
+  }
+}
